@@ -1,0 +1,24 @@
+[package]
+name = "peerbeam"
+description = "隔壁：基于 Rust + GPUI 的局域网文件/文件夹互传"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "gebi"
+
+[[bin]]
+name = "gebi"
+path = "src/main.rs"
+
+[dependencies]
+peerbeam-core.workspace = true
+gpui.workspace = true
+rfd.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+anyhow.workspace = true
+# 只用来给聊天图片做缩放/转码
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[build-dependencies]
+winresource = "0.1"
